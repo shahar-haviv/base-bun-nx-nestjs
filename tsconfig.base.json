@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "baseUrl": "./",
     "composite": true,
     "declarationMap": true,
     "emitDeclarationOnly": true,
@@ -16,6 +17,9 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": ["@base-bun-nx-nestjs/source"]
+    "customConditions": ["@base-bun-nx-nestjs/source"],
+    "paths": {
+      "@base-bun-nx-nestjs/shared-lib": ["libs/shared-lib/src/index.ts"]
+    }
   }
 }

@@ -55,24 +55,11 @@
         ],
         "executor": "nx:noop"
       },
-      "serve": {
-        "continuous": true,
-        "executor": "@nx/js:node",
-        "defaultConfiguration": "development",
-        "dependsOn": [
-          "build"
-        ],
+       "serve": {
+        "executor": "nx:run-commands:node --watch",
+        "dependsOn": ["build"],
         "options": {
-          "buildTarget": "@base-bun-nx-nestjs/backend:build",
-          "runBuildTargetDependencies": false
-        },
-        "configurations": {
-          "development": {
-            "buildTarget": "@base-bun-nx-nestjs/backend:build:development"
-          },
-          "production": {
-            "buildTarget": "@base-bun-nx-nestjs/backend:build:production"
-          }
+          "command": "bun /apps/backend/dist/main.js"
         }
       }
     }

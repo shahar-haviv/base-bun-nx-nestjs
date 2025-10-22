@@ -29,6 +29,7 @@
         "@types/node": "20.19.9",
         "eslint": "^9.8.0",
         "eslint-config-prettier": "^10.0.0",
+        "jsonc-eslint-parser": "^2.1.0",
         "nx": "21.6.5",
         "prettier": "^2.6.2",
         "tslib": "^2.3.0",
@@ -55,6 +56,17 @@
     "apps/backend-e2e": {
       "name": "@base-bun-nx-nestjs/backend-e2e",
       "version": "0.0.1",
+    },
+    "libs/common": {
+      "name": "@base-bun-nx-nestjs/common",
+      "version": "0.0.1",
+    },
+    "libs/shared-lib": {
+      "name": "@base-bun-nx-nestjs/shared-lib",
+      "version": "0.0.1",
+      "dependencies": {
+        "tslib": "^2.3.0",
+      },
     },
   },
   "packages": {
@@ -287,6 +299,10 @@
     "@base-bun-nx-nestjs/backend": ["@base-bun-nx-nestjs/backend@workspace:apps/backend"],
 
     "@base-bun-nx-nestjs/backend-e2e": ["@base-bun-nx-nestjs/backend-e2e@workspace:apps/backend-e2e"],
+
+    "@base-bun-nx-nestjs/common": ["@base-bun-nx-nestjs/common@workspace:libs/common"],
+
+    "@base-bun-nx-nestjs/shared-lib": ["@base-bun-nx-nestjs/shared-lib@workspace:libs/shared-lib"],
 
     "@bcoe/v8-coverage": ["@bcoe/v8-coverage@0.2.3", "", {}, "sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw=="],
 
