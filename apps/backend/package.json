@@ -55,11 +55,19 @@
         ],
         "executor": "nx:noop"
       },
-       "serve": {
-        "executor": "nx:run-commands:node --watch",
-        "dependsOn": ["build"],
+      "serve": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
         "options": {
-          "command": "bun /apps/backend/dist/main.js"
+          "command": "bun dist/apps/backend/main.js"
+        }
+      },
+      "serve:dev": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "concurrently \"webpack --config apps/backend/webpack.config.js --watch --node-env=development\" \"bun --watch dist/apps/backend/main.js\""
         }
       }
     }

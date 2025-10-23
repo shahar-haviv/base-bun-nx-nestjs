@@ -1,12 +1,15 @@
 {
   "compilerOptions": {
     "baseUrl": "./",
+    "outDir": "./",
     "composite": true,
     "declarationMap": true,
     "emitDeclarationOnly": true,
     "importHelpers": true,
     "isolatedModules": true,
-    "lib": ["es2022"],
+    "lib": [
+      "es2022"
+    ],
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "noEmitOnError": true,
@@ -17,9 +20,16 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": ["@base-bun-nx-nestjs/source"],
+    "customConditions": [
+      "@base-bun-nx-nestjs/source"
+    ],
     "paths": {
-      "@base-bun-nx-nestjs/shared-lib": ["libs/shared-lib/src/index.ts"]
+      "@base-bun-nx-nestjs/shared-lib": [
+        "libs/shared-lib/src/index.ts"
+      ],
+      "@base-bun-nx-nestjs/common": [
+        "libs/common/src/index.ts"
+      ]
     }
   }
 }
